@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños, Emily! 🎂 (Estilo L)</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --negro: #0a0a0c;
+    --gris-oscuro: #16161a;
+    --gris-medio: #2a2a35;
+    --blanco: #f0f0f0;
+    --rojo-sangre: #8a0303;
+    --rojo-brillante: #ff3333;
+    --texto: #e0e0e0;
+    --menta: #34d399;
+    --amarillo: #fbbf24;
+  }
+  
+  body, a, button, .tarjeta, .globo, .btn-opcion-kira { 
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='14' r='8' stroke='black' stroke-width='3' fill='rgba(255,255,255,0.5)'/%3E%3Cline x1='20' y1='20' x2='30' y2='30' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, auto; 
+  }
+
+  @keyframes gradientBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  body {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    background: linear-gradient(-45deg, #000000, #1a1a24, #111111, #0a0a0c);
+    background-size: 400% 400%;
+    animation: gradientBg 20s ease infinite;
+    min-height: 100vh;
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  .watermark-l {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Creepster', cursive; font-size: 60vw; color: rgba(255, 255, 255, 0.02);
+    pointer-events: none; z-index: 0; user-select: none;
+  }
+
+  .chain-border {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 2;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+    border: 10px solid transparent;
+    border-image: repeating-linear-gradient(45deg, #333, #333 10px, #111 10px, #111 20px) 10;
+    opacity: 0.5;
+  }
+
+  .emoji-flotante { position: fixed; bottom: -50px; pointer-events: none; z-index: 1; animation: flotarArriba linear forwards; }
+  @keyframes flotarArriba { 0% { transform: translateY(0) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+
+  #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+  /* ===== PANTALLAS ===== */
+  .screen { display: none; min-height: 100vh; padding: 60px 24px 24px; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 10; }
+  .screen.active { display: flex; }
+
+  /* ===== BIENVENIDA ===== */
+  #welcome { text-align: center; gap: 20px; }
+  #welcome h1 { 
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2rem, 8vw, 4.5rem); font-weight: 800; color: var(--blanco);
+    text-shadow: 3px 3px 0 var(--rojo-sangre), -1px -1px 0 var(--negro);
+    animation: flotar 3s ease-in-out infinite; line-height: 1.1; 
+  }
+  #welcome .emoji-grande { font-size: clamp(4rem, 15vw, 8rem); animation: brincar 1.5s ease-in-out infinite; display: inline-block; filter: drop-shadow(0px 0px 20px rgba(255, 51, 51, 0.4)); }
+  @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes brincar { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+  
+  .btn-sorpresa { 
+    font-family: 'Courier Prime', monospace; font-size: 1.2rem; font-weight: 700; padding: 18px 40px; 
+    border: 2px solid var(--blanco); border-radius: 5px; background: var(--negro); color: var(--blanco); 
+    cursor: pointer; box-shadow: 0 0 15px rgba(255, 255, 255, 0.1); transition: all .3s; text-transform: uppercase; letter-spacing: 2px;
+  }
+  .btn-sorpresa:hover { background: var(--blanco); color: var(--negro); box-shadow: 0 0 30px rgba(255, 255, 255, 0.4); transform: scale(1.05); }
+
+  /* ===== HUB ===== */
+  #hub { gap: 24px; }
+  #hub .header-hub { text-align: center; }
+  #hub h2 { font-family: 'Poppins', sans-serif; font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 800; color: var(--blanco); text-shadow: 2px 2px 0 var(--rojo-sangre); }
+  #hub .saludo-hora { color: var(--blanco); opacity: .8; font-size: 1.1rem; margin-top: 6px; font-weight: 400; }
+  
+  .grid-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; width: 100%; max-width: 950px; }
+  .tarjeta { 
+    background: var(--gris-oscuro); border-radius: 4px; padding: 22px 14px; text-align: center; 
+    cursor: pointer; border: 1px solid var(--gris-medio); transition: all .3s; position: relative; overflow: hidden; 
+  }
+  .tarjeta:hover { transform: translateY(-5px); border-color: var(--rojo-sangre); box-shadow: 0 0 20px rgba(138, 3, 3, 0.4); }
+  .tarjeta .icono { font-size: 2.5rem; display: block; margin-bottom: 8px; filter: grayscale(100%) contrast(200%); }
+  .tarjeta .titulo { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .9rem; color: var(--blanco); }
+
+  /* ===== MODALES ===== */
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+  .modal.active { display: flex; }
+  .modal-contenido { 
+    background: var(--negro); border-radius: 8px; padding: 28px; max-width: 520px; width: 100%; 
+    max-height: 88vh; overflow-y: auto; position: relative; animation: aparecer .3s ease-out; 
+    border: 2px solid var(--blanco); box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+  }
+  @keyframes aparecer { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  
+  .modal-contenido h3 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; margin-bottom: 14px; color: var(--blanco); text-align: center; font-weight: 800; text-decoration: underline; text-decoration-color: var(--rojo-sangre); }
+  .cerrar { 
+    position: absolute; top: 14px; right: 16px; background: transparent; color: var(--blanco); 
+    border: 1px solid var(--blanco); width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; 
+    cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; z-index: 10;
+  }
+  .cerrar:hover { background: var(--rojo-sangre); border-color: var(--rojo-sangre); }
+
+  .btn-accion { 
+    font-family: 'Courier Prime', monospace; font-weight: 700; font-size: .95rem; padding: 12px 24px; 
+    border: 1px solid var(--blanco); border-radius: 4px; background: transparent; color: var(--blanco); 
+    cursor: pointer; margin: 8px 4px 0; transition: all .2s; 
+  }
+  .btn-accion:hover { background: var(--blanco); color: var(--negro); }
+  .btn-secundario { border-color: #666; color: #aaa; }
+  .btn-secundario:hover { background: #666; color: white; }
+  .btn-amarillo { border-color: var(--rojo-sangre); color: var(--rojo-brillante); }
+  .btn-amarillo:hover { background: var(--rojo-sangre); color: white; }
+  .texto-centro { text-align: center; }
+  
+  .mensaje-caja { 
+    background: var(--gris-oscuro); border-left: 4px solid var(--rojo-sangre); border-radius: 4px; 
+    padding: 20px; margin: 16px 0; font-size: 1rem; text-align: left; min-height: 70px; 
+    display: flex; align-items: center; font-weight: 400; color: var(--blanco); 
+    font-family: 'Courier Prime', monospace; animation: aparecer .3s;
+  }
+  
+  /* ===== GALERÍA DE FOTOS ===== */
+  .galeria-fotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
+  .foto-placeholder { 
+    aspect-ratio: 1; background: var(--gris-oscuro); border-radius: 4px; display: flex; flex-direction: column; 
+    align-items: center; justify-content: center; font-size: .8rem; color: #666; gap: 4px; 
+    border: 1px solid var(--gris-medio); overflow: hidden; position: relative; 
+    transform: rotate(-2deg);
+  }
+  .foto-placeholder:nth-child(even) { transform: rotate(2deg); }
+  .foto-placeholder::before {
+    content: '';
+    position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(-5deg);
+    width: 40px; height: 15px; background: rgba(138, 3, 3, 0.8);
+    z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  }
+  .foto-placeholder .emoji { font-size: 2rem; }
+  .foto-placeholder img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(80%) contrast(120%); transition: 0.3s; }
+  .foto-placeholder:hover img { filter: grayscale(0%) contrast(100%); }
+
+  /* ===== MINI JUEGO DULCES ===== */
+  #juego-area { position: relative; height: 340px; background: var(--gris-oscuro); border-radius: 4px; overflow: hidden; cursor: crosshair; border: 1px solid var(--gris-medio); }
+  .globo { position: absolute; font-size: 2.5rem; user-select: none; cursor: pointer; transition: transform .1s; animation: caer linear forwards; }
+  .globo:active { transform: scale(.7); }
+  @keyframes caer { from { top: -60px; } to { top: 360px; } }
+  .puntaje { font-weight: 800; color: var(--blanco); font-size: 1.1rem; text-align: center; }
+
+  /* ===== MINI JUEGO KIRA ===== */
+  .kira-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; font-weight: bold; }
+  .kira-timer { font-size: 1.1rem; font-weight: 900; color: var(--amarillo); transition: color 0.3s; }
+  .kira-timer.urgente { color: var(--rojo-brillante); animation: pulse-text 0.5s infinite; }
+  .barra-sospecha-container { width: 100%; height: 12px; background: var(--gris-medio); border-radius: 6px; overflow: hidden; margin-bottom: 20px; border: 1px solid #333; }
+  .barra-sospecha { height: 100%; width: 0%; background: linear-gradient(90deg, var(--menta), var(--amarillo), var(--rojo-brillante)); transition: width 0.5s ease-out; }
+  .medidor-pulso { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; font-size: 0.9rem; color: #aaa; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 4px; }
+  .corazon { color: var(--rojo-brillante); animation: latir 1s infinite; }
+  @keyframes latir { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+  .btn-opcion-kira { background: var(--gris-oscuro); border: 1px solid var(--gris-medio); color: var(--blanco); padding: 12px; text-align: left; font-family: 'Courier Prime', monospace; font-size: 1rem; cursor: pointer; transition: all 0.2s; border-radius: 4px; display: flex; align-items: center; gap: 10px; }
+  .btn-opcion-kira:hover { background: var(--rojo-sangre); border-color: var(--rojo-brillante); }
+  .btn-opcion-kira:disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+
+  .resultado-imagen { width: 100%; max-height: 200px; object-fit: contain; margin-bottom: 15px; border-radius: 8px; border: 2px solid var(--gris-medio); }
+
+  /* 🔧 ESTILO DEL MENSAJE PERSONAL */
+  .mensaje-personal-box {
+    background: rgba(138, 3, 3, 0.2);
+    border: 1px dashed var(--rojo-brillante);
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: var(--blanco);
+    line-height: 1.6;
+    animation: aparecer 0.8s ease-out;
+  }
+  .mensaje-personal-box strong { color: var(--rojo-brillante); }
+
+  /* ===== CONTRASEÑA ===== */
+  .input-pass { font-family: 'Courier Prime', monospace; font-size: 1rem; padding: 12px 16px; border: 1px solid var(--gris-medio); border-radius: 4px; width: 100%; margin: 12px 0; text-align: center; outline: none; background: #000; color: var(--blanco); }
+  .input-pass:focus { border-color: var(--blanco); }
+
+  /* ===== BOTÓN "NO PRESIONES" ===== */
+  .btn-prohibido { border-color: var(--rojo-brillante); color: var(--rojo-brillante); animation: temblar .3s infinite; }
+  .btn-prohibido:hover { background: var(--rojo-brillante); color: white; }
+  @keyframes temblar { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-1deg); } 75% { transform: translateX(3px) rotate(1deg); } }
+
+  /* Utilidad */
+  .oculto { display: none !important; }
+  .mt-10 { margin-top: 10px; }
+  .mt-16 { margin-top: 16px; }
+
+  @media (max-width: 480px) {
+    .grid-tarjetas { grid-template-columns: repeat(2, 1fr); }
+    .tarjeta { padding: 16px 8px; }
+    .tarjeta .titulo { font-size: .8rem; }
+  }
+
+  /* =========================================================
+     👇 LA PANTALLA DE "HACKEO / CAOS" ESTILO L 👇
+     ========================================================= */
+  #hack-overlay { position: fixed; inset: 0; background: black; z-index: 999999; display: none; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; font-family: 'Courier Prime', monospace; }
+  #hack-overlay.active { display: flex; }
+  #matrix-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.9; }
+  .hack-text-container { position: relative; z-index: 10; text-align: center; padding: 20px; }
+  .glitch-text { color: var(--rojo-brillante); font-size: 3rem; font-weight: bold; text-shadow: 0 0 10px var(--rojo-brillante), 0 0 20px var(--rojo-sangre); animation: glitch-anim 0.2s infinite; text-transform: uppercase; }
+  .glitch-subtext { color: var(--blanco); font-size: 1.5rem; font-weight: bold; margin-top: 20px; animation: glitch-anim 0.15s infinite reverse; text-shadow: 0 0 10px var(--blanco); }
+  @keyframes glitch-anim { 0% { transform: translate(0); } 20% { transform: translate(-3px, 3px); } 40% { transform: translate(-3px, -3px); } 60% { transform: translate(3px, 3px); } 80% { transform: translate(3px, -3px); } 100% { transform: translate(0); } }
+
+  #tv-broadcast { position: absolute; inset: 0; background: white; z-index: 20; display: none; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; animation: tvFlicker 0.15s infinite; }
+  #tv-broadcast.active { display: flex; }
+  .tv-static { position: absolute; inset: 0; pointer-events: none; opacity: 0.4; z-index: 21; background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E'); animation: tvStatic 0.2s infinite; mix-blend-mode: overlay; }
+  .tv-rollbar { position: absolute; inset: 0; pointer-events: none; z-index: 22; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 10%, transparent 20%); background-size: 100% 200%; animation: rollbar 4s linear infinite; }
+  .tv-scanlines { position: absolute; inset: 0; pointer-events: none; z-index: 23; background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.15) 51%); background-size: 100% 4px; }
+  @keyframes tvStatic { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2%, 5%); } 50% { transform: translate(5%, -2%); } 75% { transform: translate(-5%, -5%); } }
+  @keyframes rollbar { 0% { background-position: 0 -100%; } 100% { background-position: 0 200%; } }
+  @keyframes tvFlicker { 0%, 100% { opacity: 0.95; } 50% { opacity: 1; } 80% { opacity: 0.9; } }
+
+  .tv-content { position: relative; z-index: 30; display: flex; flex-direction: column; align-items: center; text-align: center; filter: contrast(1.2) grayscale(0.8); }
+  .l-img-tv { max-height: 40vh; width: auto; margin-bottom: 20px; filter: contrast(1.2) brightness(0.9); mix-blend-mode: multiply; }
+  .tv-text { font-family: 'Courier Prime', monospace; font-size: clamp(1.2rem, 4vw, 2.5rem); font-weight: 900; color: black; letter-spacing: 5px; animation: pulse-text 1.5s infinite; text-shadow: 2px 2px 0 rgba(0,0,0,0.2); text-transform: uppercase; }
+  @keyframes pulse-text { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .hack-relief { display: none; position: relative; z-index: 40; background: var(--gris-oscuro); padding: 30px; border-radius: 8px; text-align: center; color: var(--blanco); border: 2px solid var(--blanco); box-shadow: 0 0 50px rgba(255,255,255,0.2); animation: aparecer 0.5s; }
+  #white-flash { position: fixed; inset: 0; background: white; z-index: 999998; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+</style>
+</head>
+<body>
+
+<div class="watermark-l">L</div>
+<div class="chain-border"></div>
+<canvas id="confetti-canvas"></canvas>
+<div id="white-flash"></div>
+
+<!-- PANTALLA DE CAOS -->
+<div id="hack-overlay">
+  <canvas id="matrix-canvas"></canvas>
+  <div class="hack-text-container" id="hack-text">
+    <div class="glitch-text">SISTEMA HACKEADO</div>
+    <div class="glitch-subtext">KIRA HA ACCEDIDO A TUS ARCHIVOS...</div>
+    <div class="glitch-subtext" style="font-size: 1rem; margin-top: 40px; color: var(--blanco);">Descargando datos... 99%</div>
+  </div>
+
+  <div id="tv-broadcast">
+    <div class="tv-static"></div>
+    <div class="tv-rollbar"></div>
+    <div class="tv-scanlines"></div>
+    <div class="tv-content">
+      <img class="l-img-tv" 
+           src="L.jpg" 
+           alt="L" 
+           onerror="this.style.display='none';">
+      <div class="tv-text">L TE ESTÁ OBSERVANDO KIRA</div>
+    </div>
+  </div>
+
+  <div class="hack-relief" id="hack-relief">
+    <h2 style="font-size: 2rem; color: var(--rojo-brillante); margin-bottom: 10px;">¡TE ASUSTASTE! 😂</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 20px; font-family: 'Poppins', sans-serif;">Tranquila Emigafa, era una broma.<br>L dice que te desea un feliz cumpleaños. 🎂🖤</p>
+    <button class="btn-accion" onclick="cerrarHackeo()">Volver a la fiesta 🎉</button>
+  </div>
+</div>
+
+<!-- PANTALLA BIENVENIDA -->
+<div id="welcome" class="screen active">
+  <div class="emoji-grande">🖤🍰☕</div>
+  <h1>Feliz Cumpleaños,<br>Emily Galicia</h1>
+  <p style="color:var(--blanco);font-weight:400;font-size:1.2rem;">
+    &lt; L ha preparado algo para ti... &gt;
+  </p>
+  <button class="btn-sorpresa" onclick="abrirSorpresa()">Abrir Archivo Clasificado</button>
+</div>
+
+<!-- HUB PRINCIPAL -->
+<div id="hub" class="screen">
+  <div class="header-hub">
+    <h2 id="saludo-hub">Caso: La cumpleañera 🎂</h2>
+    <p class="saludo-hora" id="saludo-hora">Cargando...</p>
+  </div>
+
+  <div class="grid-tarjetas">
+    <div class="tarjeta" onclick="abrirModal('modal-carta')">
+      <span class="icono">📁</span><span class="titulo">Carta Clasificada</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-kira')">
+      <span class="icono">🕵️</span><span class="titulo">Atrapa a Kira</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-cumplidos')">
+      <span class="icono">🔍</span><span class="titulo">Deducciones</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-recuerdos')">
+      <span class="icono">📸</span><span class="titulo">Expedientes</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-juego')">
+      <span class="icono">🍰</span><span class="titulo">Atrapa Dulces</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-ternura')">
+      <span class="icono">🥺</span><span class="titulo">Modo L</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-broma')">
+      <span class="icono">🍬</span><span class="titulo">Modo Azúcar</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-gif-random')">
+      <span class="icono">🎁</span><span class="titulo">Pista Aleatoria</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-opciones')">
+      <span class="icono">💬</span><span class="titulo">Interrogatorio</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-predicciones')">
+      <span class="icono">🔮</span><span class="titulo">Predicciones</span>
+    </div>
+    <div class="tarjeta" onclick="abrirModal('modal-no-presiones')">
+      <span class="icono">⚠️</span><span class="titulo">NO presiones</span>
+    </div>
+  </div>
+
+  <p style="color:var(--blanco);font-weight:400;text-align:center;max-width:400px;margin-top:10px;font-size: .9rem;">
+    "Solo puedo decir que eres la mejor, Emigafa."<br>
+    <span style="opacity:.6">- L</span>
+  </p>
+</div>
+
+<!-- ============ MODALES ============ -->
+
+<!-- MINIJUEGO ATRAPA A KIRA -->
+<div class="modal" id="modal-kira">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-kira')">✕</button>
+    <h3>🕵️ Interrogatorio: Atrapa a Kira</h3>
+    
+    <div id="kira-inicio">
+      <p class="texto-centro" style="margin-bottom: 20px;">L necesita tu ayuda para resolver el caso. Responde rápido para llenar la barra de sospecha y atrapar a Kira antes de que sea tarde.</p>
+      <div class="texto-centro">
+        <button class="btn-accion" onclick="iniciarJuegoKira()">Comenzar Interrogatorio</button>
+      </div>
+    </div>
+
+    <div id="kira-juego" class="oculto">
+      <div class="kira-header">
+        <span id="kira-progreso" style="color: var(--blanco);">Evidencia 1/7</span>
+        <span id="kira-timer" class="kira-timer">⏱️ 15s</span>
+      </div>
+      <div class="kira-header" style="margin-top:-10px; margin-bottom:5px;">
+        <span id="kira-sospecha-texto" style="color: var(--rojo-brillante); font-size:0.8rem;">Sospecha: 0%</span>
+      </div>
+      <div class="barra-sospecha-container">
+        <div class="barra-sospecha" id="barra-sospecha"></div>
+      </div>
+
+      <div class="mensaje-caja" id="kira-pregunta" style="font-weight: bold; font-size: 1.1rem; justify-content: center; border-left-color: var(--menta);">Pregunta...</div>
+      
+      <div id="kira-opciones" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;"></div>
+      
+      <div id="kira-feedback" class="mensaje-caja oculto" style="margin-top: 15px; font-size: 0.95rem;"></div>
+
+      <div class="medidor-pulso" id="medidor-pulso">
+        <span class="corazon">❤️</span> Pulso de Emily: <span id="pulso-valor">80</span> lpm <span id="pulso-comentario" style="font-style: italic; font-size:0.8rem;"></span>
+      </div>
+    </div>
+
+    <div id="kira-resultado" class="oculto">
+      
+      <!-- 🔧 IMAGEN DE L (Usé una imagen más estable de L comiendo pastel) -->
+      <img id="kira-imagen" class="resultado-imagen oculto" src="https://i.pinimg.com/736x/8b/84/7d/8b847d63e952f0175e740e3e744d1d1c.jpg" alt="L comiendo pastel" onerror="this.style.display='none'; document.getElementById('cake-fallback').style.display='block';">
+      
+      <!-- Respaldo por si la imagen falla -->
+      <div id="cake-fallback" class="oculto" style="text-align: center; font-size: 5rem; margin-bottom: 15px;">🍰</div>
+
+      <h4 id="kira-titulo-resultado" style="text-align: center; color: var(--rojo-brillante); font-size: 1.5rem; margin-bottom: 10px;"></h4>
+      <div class="mensaje-caja" id="kira-mensaje-final" style="justify-content: center;"></div>
+      
+      <!-- 🔧 MENSAJE PERSONAL -->
+      <div id="mensaje-personal-kira" class="mensaje-personal-box oculto">
+        <strong>De parte de tu amigo KIRA :</strong><br><br>
+        Si llegaste hasta acá, es porque me conoces demasiado bien... y eso me hace muy feliz. Gracias por ser esa amiga increíble que sabe mis gustos, aguanta mis bromas y siempre está. Te mereces todo lo lindo que te pasa. ¡Feliz cumpleaños, Emigafa! 🖤🎂
+      </div>
+
+      <div class="texto-centro" style="margin-top: 15px;">
+        <button class="btn-accion" onclick="reiniciarJuegoKira()">Jugar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Carta con contraseña -->
+<div class="modal" id="modal-carta">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-carta')">✕</button>
+    <h3>📁 Carta Clasificada</h3>
+    <div id="carta-bloqueada">
+      <p class="texto-centro">Para leerla, ingresá la palabra clave de kira.<br>
+        <small>(Pista:tengo pistas de que la palabra favoritade kira empieza con X y termina con D...)</small></p>
+      <input class="input-pass" id="pass-input" placeholder="Escribí acá..." onkeypress="if(event.key==='Enter')verificarPass()">
+      <div class="texto-centro">
+        <button class="btn-accion" onclick="verificarPass()">Desencriptar</button>
+      </div>
+    </div>
+    <div id="carta-abierta" class="oculto">
+      <div class="galeria-fotos">
+        <div class="foto-placeholder">
+          <img src="foto1.jpg"Regalo para Emigafa"  onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'emoji\'>📷</span>Falta foto1.jpg';">
+        </div>
+        <div class="foto-placeholder">
+          <img src="foto2.jpg" alt="Regalo para Emigafa"  onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'emoji\'>📷</span>Falta foto2.jpg';">
+        </div>
+        <div class="foto-placeholder">
+          <img src="foto3.jpeg" alt="Regalo para Emigafa"  onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'emoji\'>📷</span>Falta foto3.jpg';">
+        </div>
+        <div class="foto-placeholder">
+          <img src="foto4.jpeg" alt="Regalo para Emigafa"  onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'emoji\'>📷</span>Falta foto4.jpg';">
+        </div>
+      </div>
+      
+      <p style="font-size:1rem;line-height:1.7;margin-top:12px;">
+        Querida <strong>Emigafa</strong>:<br><br>
+        He investigado a fondo y he llegado a la conclusión de que hoy es un día especial. 
+        Según mis deducciones, has cumplido un año más (aunque te sigas comportando como si tuvieras 15).<br><br>
+        Quería recordarte lo mucho que vales y lo agradecido que estoy de tenerte en mi vida. 
+        Sé que a veces te da flojera estudiar, pero <strong>¡Échale más ganas! 😂</strong><br><br>
+        Que este año te traiga todo lo lindo que merecés (que es muchísimo).<br><br>
+        <strong>¡Feliz cumpleaños, Emily! 🎂🖤</strong>
+      </p>
+      <p style="text-align:center;margin-top:14px;font-weight:700;color:var(--rojo-brillante);">
+        &gt; Fin del expediente. Pero sigues siendo la mejor, gafa. &lt;
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Cumplidos -->
+<div class="modal" id="modal-cumplidos">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-cumplidos')">✕</button>
+    <h3>🔍 Deducciones</h3>
+    <div class="mensaje-caja" id="caja-cumplido">Esperando análisis...</div>
+    <div class="texto-centro">
+      <button class="btn-accion" onclick="nuevoCumplido()">Siguiente deducción</button>
+    </div>
+  </div>
+</div>
+
+<!-- Recuerdos -->
+<div class="modal" id="modal-recuerdos">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-recuerdos')">✕</button>
+    <h3>📸 Expedientes</h3>
+    <div class="mensaje-caja" id="caja-recuerdo">¿Recuerdas este caso?</div>
+    <div class="texto-centro">
+      <button class="btn-accion btn-secundario" onclick="nuevoRecuerdo()">Abrir otro archivo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Juego Globos -->
+<div class="modal" id="modal-juego">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-juego');detenerJuego()">✕</button>
+    <h3>🍰 Atrapa Dulces</h3>
+    <p class="puntaje">Dulces atrapados: <span id="puntaje-juego">0</span> / 15</p>
+    <div id="juego-area"></div>
+    <div class="texto-centro mt-16">
+      <button class="btn-accion" id="btn-iniciar-juego" onclick="iniciarJuego()">▶ Iniciar Análisis</button>
+      <div id="juego-mensaje" class="mensaje-caja oculto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Ternura -->
+<div class="modal" id="modal-ternura">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-ternura')">✕</button>
+    <h3>🥺 Modo L</h3>
+    <div id="gif-ternura" style="height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem;filter: grayscale(100%);">🐱</div>
+    <div class="mensaje-caja" id="caja-ternura">Deducción: eres increíble, Emily.</div>
+    <div class="texto-centro">
+      <button class="btn-accion" onclick="nuevaTernura()">Más ternura</button>
+    </div>
+  </div>
+</div>
+
+<!-- Broma -->
+<div class="modal" id="modal-broma">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-broma')">✕</button>
+    <h3>🍬 Modo Azúcar</h3>
+    <div id="gif-broma" style="height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem;filter: grayscale(100%);">🤣</div>
+    <div class="mensaje-caja" id="caja-broma">Feliz cumple a la gafa que siempre llega tarde 😏</div>
+    <div class="texto-centro">
+      <button class="btn-accion btn-amarillo" onclick="nuevaBroma()">Otra broma</button>
+    </div>
+  </div>
+</div>
+
+<!-- GIF aleatorio -->
+<div class="modal" id="modal-gif-random">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-gif-random')">✕</button>
+    <h3>🎁 Pista Aleatoria</h3>
+    <div id="gif-random" style="height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem;filter: grayscale(100%);">🎉</div>
+    <div class="mensaje-caja" id="caja-gif-random">Descubriendo pista...</div>
+    <div class="texto-centro">
+      <button class="btn-accion" onclick="nuevoGifRandom()">Siguiente pista</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mensaje a elección -->
+<div class="modal" id="modal-opciones">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-opciones')">✕</button>
+    <h3>💬 Interrogatorio</h3>
+    <p class="texto-centro">¿Qué tipo de declaración quieres?</p>
+    <div class="texto-centro">
+      <button class="btn-accion" onclick="mostrarMensaje('bonito')">Sincera 🖤</button>
+      <button class="btn-accion btn-amarillo" onclick="mostrarMensaje('gracioso')">Sarcástica 😂</button>
+    </div>
+    <div class="mensaje-caja" id="caja-opciones" style="margin-top:16px">...</div>
+  </div>
+</div>
+
+<!-- Predicciones -->
+<div class="modal" id="modal-predicciones">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-predicciones')">✕</button>
+    <h3>🔮 Predicciones</h3>
+    <div class="mensaje-caja" id="caja-prediccion">Calculando el futuro...</div>
+    <div class="texto-centro">
+      <button class="btn-accion" onclick="nuevaPrediccion()">Predecir</button>
+    </div>
+  </div>
+</div>
+
+<!-- NO presiones -->
+<div class="modal" id="modal-no-presiones">
+  <div class="modal-contenido">
+    <button class="cerrar" onclick="cerrarModal('modal-no-presiones')">✕</button>
+    <h3>⚠️ ¿En serio querés?</h3>
+    <p class="texto-centro">L te avisó, Emily... NO lo presiones.</p>
+    <div class="texto-centro mt-16">
+      <button class="btn-accion btn-prohibido" onclick="iniciarHackeo()">NO PRESIONAR ⚠️</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   🔧 CONFIG
+   ========================================================= */
+const CONFIG = {
+  nombre: "Emily Galicia",
+  password: "xd",
+  mensajeHub: "¡Sigue siendo la mejor, Emily! 💜"
+};
+
+/* =========================================================
+   🕵️ MINIJUEGO: ATRAPA A KIRA
+   ========================================================= */
+const PREGUNTAS_KIRA = [
+  {
+    pregunta: "Evidencia #1: ¿Cuál es el verdadero nombre de L?",
+    opciones: ["🕵️ Light Yagami", "🔍 L Lawliet", "👶 Near"],
+    correcta: 1,
+    comentarioL: "L dice: 'Obvio, yo soy el mejor detective del mundo'."
+  },
+  {
+    pregunta: "Evidencia #2: ¿Cuál es la postura clásica de L?",
+    opciones: ["🪑 Sentado en una silla", "🧎 En cuclillas", "🛌 Acostado"],
+    correcta: 1,
+    comentarioL: "L dice: 'Esta postura me ayuda a pensar mejor'."
+  },
+  {
+    pregunta: "Evidencia #3: ¿Qué come L todo el tiempo?",
+    opciones: ["🥦 Verduras", "🍰 Pasteles y azúcar", "☕ Solo café"],
+    correcta: 1,
+    comentarioL: "L dice: 'El azúcar es el combustible del cerebro'."
+  },
+  {
+    pregunta: "Evidencia #4: He analizado los hábitos alimenticios de Kira. ¿Qué come exactamente?",
+    opciones: ["🍕 Solo pizza", "🍽️ Cualquier cosa que encuentre", "🍰 Solo pasteles como yo"], 
+    correcta: 1, 
+    comentarioL: "L dice: 'Un asesino impredecible... pero con un estómago muy versátil'."
+  },
+  {
+    pregunta: "Evidencia #5: ¿En qué mundo virtual suele esconderse Kira?",
+    opciones: ["🔫 Free Fire", "⛏️ Minecraft", "🧱 Roblox"], 
+    correcta: 1, 
+    comentarioL: "L dice: 'Construir bloques es relajante, pero no lo exime de ser sospechoso'."
+  },
+  {
+    pregunta: "Evidencia #6: El perfil psicológico indica un comportamiento de acoso leve. ¿Qué es lo que más molesta a su víctima?",
+    opciones: ["⏰ Llegar tarde", "🕶️ Llamarla 'gafa' y hacer caras raras", "📱 No responder los mensajes"], 
+    correcta: 1, 
+    comentarioL: "L dice: 'Hacer caras raras... definitivamente eso lo hace culpable de algo'."
+  },
+  {
+    pregunta: "Evidencia #7: Todo culpable tiene un punto débil. ¿Cuál es la fobia de Kira?",
+    opciones: ["🪂 Las alturas", "🤡 Los payasos y la oscuridad", "📶 Quedarse sin internet"], 
+    correcta: 1, 
+    comentarioL: "L dice: 'Interesante... le teme a los payasos. Podríamos usar un disfraz para atraparlo'."
+  }
+];
+
+let kiraIndice = 0;
+let kiraSospecha = 0;
+let kiraTimer = null;
+let kiraTiempoRestante = 15;
+
+function iniciarJuegoKira() {
+  kiraIndice = 0;
+  kiraSospecha = 0;
+  document.getElementById('kira-inicio').classList.add('oculto');
+  document.getElementById('kira-resultado').classList.add('oculto');
+  document.getElementById('kira-imagen').classList.add('oculto'); 
+  document.getElementById('cake-fallback').classList.add('oculto');
+  document.getElementById('mensaje-personal-kira').classList.add('oculto'); 
+  document.getElementById('kira-juego').classList.remove('oculto');
+  document.getElementById('medidor-pulso').style.display = 'flex';
+  document.getElementById('pulso-valor').textContent = '80';
+  document.getElementById('pulso-comentario').textContent = '(Tranquila...)';
+  actualizarBarraSospecha();
+  mostrarPreguntaKira();
+}
+
+function actualizarBarraSospecha() {
+  const porcentaje = Math.round((kiraSospecha / 100) * 100);
+  const porcentajeReal = Math.min(porcentaje, 100);
+  document.getElementById('barra-sospecha').style.width = porcentajeReal + '%';
+  document.getElementById('kira-sospecha-texto').textContent = `Sospecha: ${porcentajeReal}%`;
+}
+
+function iniciarTemporizador() {
+  detenerTemporizador();
+  kiraTiempoRestante = 15;
+  const timerDisplay = document.getElementById('kira-timer');
+  timerDisplay.textContent = `⏱️ ${kiraTiempoRestante}s`;
+  timerDisplay.classList.remove('urgente');
+
+  kiraTimer = setInterval(() => {
+    kiraTiempoRestante--;
+    timerDisplay.textContent = `⏱️ ${kiraTiempoRestante}s`;
+
+    if (kiraTiempoRestante <= 5) {
+      timerDisplay.classList.add('urgente');
+    }
+
+    if (kiraTiempoRestante <= 0) {
+      detenerTemporizador();
+      tiempoAgotado();
+    }
+  }, 1000);
+}
+
+function detenerTemporizador() {
+  if (kiraTimer) clearInterval(kiraTimer);
+}
+
+function tiempoAgotado() {
+  const botones = document.querySelectorAll('#kira-opciones .btn-opcion-kira');
+  botones.forEach(b => b.disabled = true);
+
+  const feedback = document.getElementById('kira-feedback');
+  feedback.classList.remove('oculto');
+  feedback.textContent = "⏱️ ¡Tiempo agotado! L anota una evidencia en tu contra. 'El silencio también es sospechoso...'";
+  feedback.style.borderLeftColor = "var(--rojo-brillante)";
+  feedback.style.color = "var(--rojo-brillante)";
+  
+  document.getElementById('pulso-valor').textContent = '150';
+  document.getElementById('pulso-comentario').textContent = '(Pánico total)';
+  
+  kiraSospecha += 10; 
+  actualizarBarraSospecha();
+  sonidoError();
+
+  setTimeout(() => {
+    kiraIndice++;
+    if (kiraIndice < PREGUNTAS_KIRA.length) {
+      mostrarPreguntaKira();
+    } else {
+      terminarJuegoKira();
+    }
+  }, 2500);
+}
+
+function mostrarPreguntaKira() {
+  const feedback = document.getElementById('kira-feedback');
+  feedback.classList.add('oculto');
+  
+  const p = PREGUNTAS_KIRA[kiraIndice];
+  document.getElementById('kira-progreso').textContent = `Evidencia ${kiraIndice + 1}/${PREGUNTAS_KIRA.length}`;
+  document.getElementById('kira-pregunta').textContent = p.pregunta;
+  
+  const contenedor = document.getElementById('kira-opciones');
+  contenedor.innerHTML = '';
+  
+  p.opciones.forEach((opcion, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-opcion-kira';
+    btn.textContent = opcion;
+    btn.onclick = () => seleccionarOpcionKira(index, p.correcta, p.comentarioL);
+    contenedor.appendChild(btn);
+  });
+
+  iniciarTemporizador();
+}
+
+function seleccionarOpcionKira(seleccionada, correcta, comentarioL) {
+  detenerTemporizador(); 
+  
+  const botones = document.querySelectorAll('#kira-opciones .btn-opcion-kira');
+  botones.forEach(b => b.disabled = true);
+  
+  const feedback = document.getElementById('kira-feedback');
+  feedback.classList.remove('oculto');
+  
+  const pulsoValor = document.getElementById('pulso-valor');
+  const pulsoComentario = document.getElementById('pulso-comentario');
+
+  if (seleccionada === correcta) {
+    kiraSospecha += (100 / PREGUNTAS_KIRA.length); 
+    feedback.textContent = "✅ ¡Correcto! " + comentarioL;
+    feedback.style.borderLeftColor = "var(--menta)"; 
+    feedback.style.color = "var(--menta)";
+    pulsoValor.textContent = '70';
+    pulsoComentario.textContent = '(Está tranquila, el pulso bajó)';
+    sonidoPop();
+  } else {
+    feedback.textContent = "❌ Incorrecto. " + comentarioL;
+    feedback.style.borderLeftColor = "var(--rojo-brillante)";
+    feedback.style.color = "var(--rojo-brillante)";
+    pulsoValor.textContent = '120';
+    pulsoComentario.textContent = '(El pulso se aceleró, está mintiendo)';
+    sonidoError();
+  }
+
+  actualizarBarraSospecha();
+  
+  setTimeout(() => {
+    kiraIndice++;
+    if (kiraIndice < PREGUNTAS_KIRA.length) {
+      mostrarPreguntaKira();
+    } else {
+      terminarJuegoKira();
+    }
+  }, 2500);
+}
+
+function terminarJuegoKira() {
+  detenerTemporizador();
+  document.getElementById('kira-juego').classList.add('oculto');
+  document.getElementById('kira-resultado').classList.remove('oculto');
+  
+  const titulo = document.getElementById('kira-titulo-resultado');
+  const mensaje = document.getElementById('kira-mensaje-final');
+  const imagen = document.getElementById('kira-imagen');
+  const mensajePersonal = document.getElementById('mensaje-personal-kira');
+  
+  if (kiraSospecha >= 90) {
+    titulo.textContent = "¡Kira Atrapado! 🎉";
+    // 🔧 TEXTO MODIFICADO
+    mensaje.textContent = "L ha resuelto el caso. Era luis sanchez todo este tiempo, que escurridiso fue.";
+    imagen.classList.remove('oculto'); 
+    mensajePersonal.classList.remove('oculto'); 
+    estallidoConfeti();
+    melodiaCumple();
+  } else {
+    titulo.textContent = "Caso sin resolver... 🍰";
+    mensaje.textContent = `Solo lograste un ${Math.round(kiraSospecha)}% de sospecha. L dice: 'Necesito volver a buscar pistas... Kira sigue libre'. ¡Pero feliz cumple igual! 🎂`;
+    imagen.classList.add('oculto'); 
+    document.getElementById('cake-fallback').classList.add('oculto'); 
+    mensajePersonal.classList.add('oculto'); 
+  }
+}
+
+function reiniciarJuegoKira() {
+  iniciarJuegoKira();
+}
+
+/* =========================================================
+   🍰 EMOJIS FLOTANTES DE FONDO
+   ========================================================= */
+const EMOJIS_FIESTA = ["⬜", "☕", "🍫", "🖤", "🔗"];
+function lanzarEmoji() {
+  const span = document.createElement('span');
+  span.className = 'emoji-flotante';
+  span.textContent = EMOJIS_FIESTA[Math.floor(Math.random() * EMOJIS_FIESTA.length)];
+  span.style.left = Math.random() * 100 + 'vw';
+  span.style.fontSize = (20 + Math.random() * 30) + 'px';
+  span.style.filter = "grayscale(100%) contrast(150%)";
+  const duracion = 10 + Math.random() * 10;
+  span.style.animationDuration = duracion + 's';
+  document.body.appendChild(span);
+  setTimeout(() => { span.remove(); }, duracion * 1000);
+}
+setInterval(lanzarEmoji, 1200);
+
+/* =========================================================
+   INICIALIZACIÓN
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('#welcome h1').innerHTML =
+    `Feliz Cumpleaños,<br>${CONFIG.nombre}`;
+  document.getElementById('saludo-hub').textContent =
+    `Caso: Emily 🎂`;
+
+  const hora = new Date().getHours();
+  let saludo;
+  if (hora < 12) saludo = "Buenos días. L ha iniciado sesión.";
+  else if (hora < 19) saludo = "Buenas tardes. El análisis continúa.";
+  else saludo = "Es de noche. Ya duérmete gafa 🌙";
+  document.getElementById('saludo-hora').textContent = saludo;
+
+  iniciarConfeti();
+});
+
+function abrirSorpresa() {
+  document.getElementById('welcome').classList.remove('active');
+  document.getElementById('hub').classList.add('active');
+  estallidoConfeti();
+  aplausos();
+  for(let i=0; i<10; i++) setTimeout(lanzarEmoji, i * 150);
+}
+
+function abrirModal(id) {
+  document.getElementById(id).classList.add('active');
+  sonidoPop();
+  if (id === 'modal-cumplidos') nuevoCumplido();
+  if (id === 'modal-recuerdos') nuevoRecuerdo();
+  if (id === 'modal-ternura') nuevaTernura();
+  if (id === 'modal-broma') nuevaBroma();
+  if (id === 'modal-gif-random') nuevoGifRandom();
+  if (id === 'modal-predicciones') nuevaPrediccion();
+}
+
+function cerrarModal(id) {
+  document.getElementById(id).classList.remove('active');
+  if (id === 'modal-kira') detenerTemporizador(); 
+}
+
+/* =========================================================
+   💀 EFECTO DE HACKEO Y TRANSMISIÓN DE L
+   ========================================================= */
+let matrixInterval = null;
+
+function iniciarHackeo() {
+  cerrarModal('modal-no-presiones');
+  const overlay = document.getElementById('hack-overlay');
+  overlay.classList.add('active');
+
+  document.getElementById('hack-text').style.display = 'block';
+  document.getElementById('tv-broadcast').style.display = 'none';
+  document.getElementById('hack-relief').style.display = 'none';
+  
+  iniciarMatrix();
+  sonidoHackeo();
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+
+  setTimeout(() => {
+    const flash = document.getElementById('white-flash');
+    flash.style.opacity = 1;
+    
+    setTimeout(() => {
+      document.getElementById('hack-text').style.display = 'none';
+      document.getElementById('tv-broadcast').style.display = 'flex';
+      detenerMatrix();
+      sonidoError(); 
+      setTimeout(sonidoError, 300);
+      flash.style.opacity = 0;
+    }, 300);
+  }, 2500);
+
+  setTimeout(() => {
+    document.getElementById('tv-broadcast').style.display = 'none';
+    document.getElementById('hack-relief').style.display = 'block';
+    estallidoConfeti();
+    melodiaCumple();
+  }, 7500);
+}
+
+function cerrarHackeo() {
+  document.getElementById('hack-overlay').classList.remove('active');
+}
+
+function iniciarMatrix() {
+  const canvas = document.getElementById('matrix-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const chars = "L0123456789".split("");
+  const fontSize = 16;
+  const columns = canvas.width / fontSize;
+  const drops = [];
+  for (let x = 0; x < columns; x++) drops[x] = 1;
+
+  function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#8a0303";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  if (matrixInterval) clearInterval(matrixInterval);
+  matrixInterval = setInterval(draw, 33);
+}
+
+function detenerMatrix() {
+  clearInterval(matrixInterval);
+}
+
+/* =========================================================
+   CARTA CON CONTRASEÑA
+   ========================================================= */
+function verificarPass() {
+  const val = document.getElementById('pass-input').value.trim().toLowerCase();
+  if (val === CONFIG.password.toLowerCase()) {
+    document.getElementById('carta-bloqueada').classList.add('oculto');
+    document.getElementById('carta-abierta').classList.remove('oculto');
+    estallidoConfeti();
+    melodiaCumple();
+  } else {
+    sonidoError();
+    document.getElementById('pass-input').style.borderColor = 'var(--rojo-brillante)';
+    document.getElementById('pass-input').value = '';
+    document.getElementById('pass-input').placeholder = '❌ Acceso denegado';
+    setTimeout(() => {
+      document.getElementById('pass-input').style.borderColor = '';
+    }, 800);
+  }
+}
+
+/* =========================================================
+   TEXTOS DE CUMPLIDOS Y RECUERDOS
+   ========================================================= */
+const CUMPLIDOS = [
+  "Deducción: eres la persona que hace los días grises más divertidos.",
+  "Deducción: tu risa es el único sonido que vale la pena escuchar.",
+  "Deducción: tienes un corazón enorme y eso te hace única.",
+  "Deducción: el mundo es más lindo desde que llegaste.",
+  "Deducción: eres de esas personas que se recuerdan para siempre.",
+  "Deducción: no sé qué haría sin tus ocurrencias diarias."
+];
+function nuevoCumplido() {
+  const c = CUMPLIDOS[Math.floor(Math.random() * CUMPLIDOS.length)];
+  document.getElementById('caja-cumplido').textContent = c;
+  sonidoPop();
+}
+
+const RECUERDOS = [
+  "¿Recuerdas aquel día que nos reímos hasta llorar en la calle?",
+  "¿Recuerdas la vez que nos perdimos y terminamos en otro lado?",
+  "¿Y aquella anécdota que contamos mil veces y sigue dando risa?",
+  "¿Recuerdas de la primera vez que nos hicimos amigos?",
+  "¿Y las fotos ridículas que nos sacamos? Siguen existiendo 😏",
+  "¿Recuerdas de cuando nos prometimos no volver a hacer X cosa... y la hicimos igual?"
+];
+function nuevoRecuerdo() {
+  const r = RECUERDOS[Math.floor(Math.random() * RECUERDOS.length)];
+  document.getElementById('caja-recuerdo').textContent = r;
+  sonidoPop();
+}
+
+/* =========================================================
+   MINI JUEGO: ATRAPA DULCES
+   ========================================================= */
+let puntaje = 0;
+let juegoActivo = false;
+let intervaloGlobos = null;
+const DULCES = ["🍰","🍰","🍰","🍬","🍬","☕","🍫","🍓"];
+function iniciarJuego() {
+  puntaje = 0;
+  juegoActivo = true;
+  document.getElementById('puntaje-juego').textContent = 0;
+  document.getElementById('juego-mensaje').classList.add('oculto');
+  document.getElementById('btn-iniciar-juego').textContent = "Reiniciar Análisis";
+  const area = document.getElementById('juego-area');
+  area.innerHTML = '';
+  clearInterval(intervaloGlobos);
+  intervaloGlobos = setInterval(() => {
+    if (!juegoActivo) return;
+    const g = document.createElement('div');
+    g.className = 'globo';
+    g.textContent = DULCES[Math.floor(Math.random() * DULCES.length)];
+    g.style.left = Math.random() * (area.clientWidth - 50) + 'px';
+    g.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+    g.addEventListener('click', () => {
+      if (!juegoActivo) return;
+      puntaje++;
+      document.getElementById('puntaje-juego').textContent = puntaje;
+      sonidoPop();
+      g.remove();
+      if (puntaje >= 15) ganarJuego();
+    });
+    g.addEventListener('animationend', () => g.remove());
+    area.appendChild(g);
+  }, 550);
+}
+function ganarJuego() {
+  juegoActivo = false;
+  clearInterval(intervaloGlobos);
+  document.getElementById('juego-area').innerHTML = '';
+  const msg = document.getElementById('juego-mensaje');
+  msg.textContent = "¡Análisis completado! 🎉 Feliz cumpleaños, Emily.";
+  msg.classList.remove('oculto');
+  estallidoConfeti();
+  melodiaCumple();
+}
+function detenerJuego() {
+  juegoActivo = false;
+  clearInterval(intervaloGlobos);
+  document.getElementById('juego-area').innerHTML = '';
+}
+
+/* =========================================================
+   MODOS
+   ========================================================= */
+const TERNURA = [
+  { gif: "🐱", msg: "Eres increíble, Emily, y lo sabes 🖤" },
+  { gif: "🐶", msg: "Gracias por existir, en serio 🥺" },
+  { gif: "🐻", msg: "Te mereces todo lo bonito del mundo" },
+  { gif: "🐼", msg: "Siempre voy a estar para vos, gafa 🖤" }
+];
+const BROMA = [
+  { gif: "😂", msg: "Feliz cumple a la gafa que siempre llega tarde 😏" },
+  { gif: "🤣", msg: "Otra vuelta al sol, pero sigue sin aprender a usar Excel 📊" },
+  { gif: "🙃", msg: "Un año más vieja... digo, más sabia 😅" },
+  { gif: "😎", msg: "Ya tienes la edad para quejarte de todo, ¡bienvenida al club!" }
+];
+const GIF_RANDOM = [...TERNURA, ...BROMA];
+
+function nuevaTernura() {
+  const t = TERNURA[Math.floor(Math.random() * TERNURA.length)];
+  document.getElementById('gif-ternura').textContent = t.gif;
+  document.getElementById('caja-ternura').textContent = t.msg;
+  sonidoPop();
+}
+function nuevaBroma() {
+  const b = BROMA[Math.floor(Math.random() * BROMA.length)];
+  document.getElementById('gif-broma').textContent = b.gif;
+  document.getElementById('caja-broma').textContent = b.msg;
+  sonidoPop();
+}
+function nuevoGifRandom() {
+  const g = GIF_RANDOM[Math.floor(Math.random() * GIF_RANDOM.length)];
+  document.getElementById('gif-random').textContent = g.gif;
+  document.getElementById('caja-gif-random').textContent = g.msg;
+  sonidoPop();
+}
+
+/* =========================================================
+   MENSAJE A ELECCIÓN
+   ========================================================= */
+const MENSAJES_BONITOS = [
+  "Emily, eres una persona increíble y este año te va a ir genial 🖤",
+  "Que todos tus sueños se cumplan, te lo mereces todo ✨",
+  "Gracias por ser parte de mi vida 🥰",
+  "Eres luz para quienes te rodean, gafa 🌟"
+];
+const MENSAJES_GRACIOSOS = [
+  "Feliz cumple a la reina del drama 👑 (te queremos igual, Emily)",
+  "Otro año sobreviviendo a tus propios planes 😂",
+  "Que cumplas muchos más, pero que no te crezca el ego 😏",
+  "No te preocupes por la edad, el alma sigue en los 15 😎"
+];
+function mostrarMensaje(tipo) {
+  const arr = tipo === 'bonito' ? MENSAJES_BONITOS : MENSAJES_GRACIOSOS;
+  const m = arr[Math.floor(Math.random() * arr.length)];
+  document.getElementById('caja-opciones').textContent = m;
+  sonidoPop();
+}
+
+/* =========================================================
+   PREDICCIONES
+   ========================================================= */
+const PREDICCIONES = [
+  "Este año te va a ir increíble... pero te vas a seguir quejando, floja 😏",
+  "Vas a encontrar plata en un bolsillo, pero se te va a perder el celular 📱",
+  "Vas a empezar el gimnasio... y lo vas a dejar en marzo 💪",
+  "Vas a triunfar en todo lo que te propongas, eso sí, después de dormir 3 siestas 😴"
+];
+function nuevaPrediccion() {
+  const p = PREDICCIONES[Math.floor(Math.random() * PREDICCIONES.length)];
+  document.getElementById('caja-prediccion').textContent = p;
+  sonidoPop();
+}
+
+/* =========================================================
+   AUDIO / SONIDOS
+   ========================================================= */
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function sonidoPop() {
+  try {
+    const ctx = getAudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.setValueAtTime(600, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.08);
+    g.gain.setValueAtTime(0.1, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+    o.start(); o.stop(ctx.currentTime + 0.12);
+  } catch(e) {}
+}
+function sonidoError() {
+  try {
+    const ctx = getAudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(200, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.25);
+    g.gain.setValueAtTime(0.1, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    o.start(); o.stop(ctx.currentTime + 0.3);
+  } catch(e) {}
+}
+function aplausos() {
+  try {
+    const ctx = getAudioCtx();
+    for (let i = 0; i < 12; i++) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = 'square';
+      o.frequency.value = 800 + Math.random() * 1200;
+      const start = ctx.currentTime + i * 0.04;
+      g.gain.setValueAtTime(0.03, start);
+      g.gain.exponentialRampToValueAtTime(0.001, start + 0.05);
+      o.start(start); o.stop(start + 0.06);
+    }
+  } catch(e) {}
+}
+function melodiaCumple() {
+  try {
+    const ctx = getAudioCtx();
+    const notas = [
+      [392,0.3],[392,0.15],[440,0.45],[392,0.45],[523,0.45],[494,0.9],
+      [392,0.3],[392,0.15],[440,0.45],[392,0.45],[587,0.45],[523,0.9]
+    ];
+    let t = ctx.currentTime;
+    notas.forEach(([freq, dur]) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = 'triangle';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.1, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.9);
+      o.start(t); o.stop(t + dur);
+      t += dur;
+    });
+  } catch(e) {}
+}
+function sonidoHackeo() {
+  try {
+    const ctx = getAudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(800, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(50, ctx.currentTime + 0.5);
+    g.gain.setValueAtTime(0.2, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+    o.start(); o.stop(ctx.currentTime + 0.5);
+  } catch(e) {}
+}
+
+/* =========================================================
+   CONFETI
+   ========================================================= */
+const canvas = document.getElementById('confetti-canvas');
+const ctxConfetti = canvas.getContext('2d');
+let particulas = [];
+let animando = false;
+function ajustarCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', ajustarCanvas);
+ajustarCanvas();
+
+const COLORES = ['#000000','#ffffff','#8a0303','#ff3333','#333333'];
+function crearParticulas(cantidad, xOrigen = null, yOrigen = null) {
+  for (let i = 0; i < cantidad; i++) {
+    particulas.push({
+      x: xOrigen ?? Math.random() * canvas.width,
+      y: yOrigen ?? -20,
+      vx: (Math.random() - 0.5) * 6,
+      vy: Math.random() * 3 + 2,
+      size: Math.random() * 8 + 4,
+      color: COLORES[Math.floor(Math.random() * COLORES.length)],
+      rot: Math.random() * Math.PI,
+      vrot: (Math.random() - 0.5) * 0.3,
+      vida: 1
+    });
+  }
+}
+function animarConfeti() {
+  if (!animando) return;
+  ctxConfetti.clearRect(0, 0, canvas.width, canvas.height);
+  particulas.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vrot;
+    ctxConfetti.save();
+    ctxConfetti.translate(p.x, p.y);
+    ctxConfetti.rotate(p.rot);
+    ctxConfetti.fillStyle = p.color;
+    ctxConfetti.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+    ctxConfetti.restore();
+  });
+  particulas = particulas.filter(p => p.y < canvas.height + 30);
+  if (particulas.length > 0) requestAnimationFrame(animarConfeti);
+  else animando = false;
+}
+function estallidoConfeti() {
+  crearParticulas(100);
+  if (!animando) { animando = true; animarConfeti(); }
+}
+function iniciarConfeti() {
+  setInterval(() => {
+    if (particulas.length < 40) {
+      crearParticulas(2);
+      if (!animando) { animando = true; animarConfeti(); }
+    }
+  }, 1000);
+}
+
+/* Cerrar modal al hacer clic fuera */
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', (e) => {
+    if (e.target === m) {
+      m.classList.remove('active');
+      if (m.id === 'modal-juego') detenerJuego();
+      if (m.id === 'modal-kira') detenerTemporizador();
+    }
+  });
+});
+</script>
+</body>
+</html>
